@@ -26,6 +26,8 @@ export const siteConfig = {
   emailHref: "mailto:prateekpandeyra1@gmail.com",
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+    process.env.URL?.replace(/\/$/, "") ||
+    process.env.DEPLOY_PRIME_URL?.replace(/\/$/, "") ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : process.env.VERCEL_URL
