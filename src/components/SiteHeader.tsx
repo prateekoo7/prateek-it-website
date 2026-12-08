@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, MessageCircle, Phone, X } from "lucide-react";
@@ -38,12 +38,48 @@ const navLabelMapHi: Record<string, string> = {
   "/contact": hiContent.nav.contact,
 };
 
+const homeSections = [
+  { id: "hero", labelEn: "Overview", labelHi: "परिचय" },
+  { id: "showcase", labelEn: "Showcase", labelHi: "डिज़ाइन" },
+  { id: "services", labelEn: "Services", labelHi: "सेवाएं" },
+  { id: "plans", labelEn: "Plans", labelHi: "प्लान्स" },
+  { id: "process", labelEn: "Process & Proof", labelHi: "प्रोसेस" },
+  { id: "faq", labelEn: "FAQ", labelHi: "सवाल-जवाब" },
+  { id: "contact", labelEn: "Contact", labelHi: "संपर्क" },
+];
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("hero");
   const { locale } = useLocale();
   const isHi = locale === "hi";
   const whatsappUrl = buildWhatsAppUrl(getContextWhatsAppMessage(pathname));
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const elements = homeSections
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-105px 0px -58% 0px", threshold: 0.01 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--bg)]">
@@ -174,6 +210,32 @@ export function SiteHeader() {
               );
             })}
           </ul>
+        </nav>
+      )}
+      {pathname === "/" && (
+        <nav
+          aria-label={isHi ? "होम पेज सेक्शन" : "Home page sections"}
+          className="border-t border-[var(--line)] bg-[var(--surface)]/95 backdrop-blur-sm"
+        >
+          <div className="no-scrollbar mx-auto flex h-9 max-w-[1180px] 2xl:max-w-[1260px] items-center gap-1 overflow-x-auto px-3 sm:px-6">
+            {homeSections.map((sec) => {
+              const isActive = activeSection === sec.id;
+              return (
+                <a
+                  key={sec.id}
+                  href={`#${sec.id}`}
+                  onClick={() => setActiveSection(sec.id)}
+                  className={`shrink-0 rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                    isActive
+                      ? "bg-[var(--accent-soft)] text-[var(--accent-soft-text)] shadow-[inset_0_0_0_1px_var(--accent)]"
+                      : "text-[var(--muted)] hover:bg-[var(--bg)] hover:text-[var(--text)]"
+                  }`}
+                >
+                  {isHi ? sec.labelHi : sec.labelEn}
+                </a>
+              );
+            })}
+          </div>
         </nav>
       )}
     </header>

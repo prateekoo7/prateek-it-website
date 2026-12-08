@@ -309,6 +309,14 @@ h1, h2, h3, .font-display {
 }
 
 /* Scroll reveal animation (GPU-only) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .reveal-hidden {
   opacity: 0;
   transform: translate3d(0, 18px, 0);

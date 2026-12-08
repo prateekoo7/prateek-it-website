@@ -9,6 +9,7 @@ import { GlobalTechCanvas } from "@/components/GlobalTechCanvas";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileActionBar } from "@/components/MobileActionBar";
+import { BackToTop } from "@/components/BackToTop";
 import { PageTransitionShell } from "@/components/PageTransitionShell";
 import { JsonLd } from "@/components/JsonLd";
 import { buildProfessionalServiceSchema } from "@/lib/seo";
@@ -80,6 +81,7 @@ export default function RootLayout({
           </main>
 
           <SiteFooter />
+          <BackToTop />
           <MobileActionBar />
         </LanguageProvider>
 

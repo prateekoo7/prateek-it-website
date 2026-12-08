@@ -9,20 +9,20 @@ export function HeroIllustration() {
   const isHi = locale === "hi";
 
   return (
-    <div className="relative mx-auto w-full max-w-[520px]">
+    <div className="relative mx-auto w-full max-w-[440px]">
       <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-2 shadow-[var(--shadow-md)] transition-transform duration-300 hover:-translate-y-1">
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[var(--bg)]">
+        <div className="relative h-[195px] w-full overflow-hidden rounded-xl bg-[var(--bg)] sm:h-[235px] lg:h-[255px]">
           <Image
             src="/showcase/hero-devices.jpg"
             alt="Laptop and smartphone on a clean studio desk displaying a modern business website and mobile app interface"
             fill
             priority
-            sizes="(max-width: 1024px) 100vw, 500px"
+            sizes="(max-width: 1024px) 100vw, 440px"
             className="object-cover"
           />
         </div>
 
-        <div className="flex items-center justify-between gap-3 px-2.5 pb-1.5 pt-3">
+        <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-2.5">
           <div className="flex items-center gap-2">
             <span
               className="h-2 w-2 rounded-full bg-[var(--accent)]"

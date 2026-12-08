@@ -12,28 +12,35 @@ interface ServiceVisualProps {
  * Sized cleanly so nothing clips on mobile cards or /services thumbnails.
  */
 export function ServiceVisual({ id, priority = false }: ServiceVisualProps) {
+  const heightClass = priority
+    ? "h-[175px] sm:h-[210px]"
+    : "h-[138px] sm:h-[154px]";
+
   if (id === "website") {
     return (
-      <div className="bg-dot-grid relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--bg)] p-3 sm:p-5">
-        <div className="w-full max-w-[380px]">
-          <div className="relative rounded-t-xl border-[5px] border-[#181C1B] bg-[#181C1B] shadow-[var(--shadow-md)]">
+      <div
+        className={`bg-dot-grid relative flex ${heightClass} w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2.5 sm:p-4`}
+      >
+        <div className="w-full max-w-[290px]">
+          <div className="relative rounded-t-xl border-[4px] border-[#181C1B] bg-[#181C1B] shadow-[var(--shadow-md)]">
             <div
-              className="mx-auto mb-1 h-1 w-1 rounded-full bg-[#3A4441]"
+              className="mx-auto mb-0.5 h-1 w-1 rounded-full bg-[#3A4441]"
               aria-hidden="true"
             />
-            <div className="relative aspect-[16/9.5] w-full overflow-hidden rounded-sm bg-white">
+            <div className="relative h-[84px] w-full overflow-hidden rounded-sm bg-white sm:h-[100px]">
               <Image
                 src="/showcase/hotel-website.jpg"
                 alt="Laptop screen displaying a modern hotel and hospitality website"
                 fill
                 priority={priority}
-                sizes="(max-width: 768px) 90vw, 380px"
+                loading={priority ? undefined : "lazy"}
+                sizes="(max-width: 768px) 90vw, 320px"
                 className="object-cover object-top"
               />
             </div>
           </div>
-          <div className="relative mx-auto h-2.5 w-[106%] -translate-x-[2.8%] rounded-b-lg border border-[#B8C2BE] bg-gradient-to-b from-[#DCE2DF] to-[#BFC8C4] shadow-sm dark:border-[#2E3C37] dark:from-[#3A4A44] dark:to-[#24302C]">
-            <div className="mx-auto h-1 w-12 rounded-b bg-[#9FA9A5] dark:bg-[#19221F]" />
+          <div className="relative mx-auto h-2 w-[106%] -translate-x-[2.8%] rounded-b-lg border border-[#B8C2BE] bg-gradient-to-b from-[#DCE2DF] to-[#BFC8C4] shadow-sm dark:border-[#2E3C37] dark:from-[#3A4A44] dark:to-[#24302C]">
+            <div className="mx-auto h-0.5 w-10 rounded-b bg-[#9FA9A5] dark:bg-[#19221F]" />
           </div>
         </div>
       </div>
@@ -42,13 +49,16 @@ export function ServiceVisual({ id, priority = false }: ServiceVisualProps) {
 
   if (id === "mobile") {
     return (
-      <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-[var(--line)] bg-[#0A1311]">
+      <div
+        className={`relative ${heightClass} w-full overflow-hidden rounded-lg border border-[var(--line)] bg-[#0A1311]`}
+      >
         <Image
           src="/showcase/mobile-app.jpg"
           alt="Three smartphones displaying live Android and iOS customer mobile app screens"
           fill
           priority={priority}
-          sizes="(max-width: 768px) 100vw, 480px"
+          loading={priority ? undefined : "lazy"}
+          sizes="(max-width: 768px) 100vw, 420px"
           className="object-cover object-center"
         />
       </div>
@@ -57,7 +67,9 @@ export function ServiceVisual({ id, priority = false }: ServiceVisualProps) {
 
   if (id === "seo") {
     return (
-      <div className="bg-dot-grid relative flex aspect-video w-full flex-col justify-center overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2.5 sm:p-4">
+      <div
+        className={`bg-dot-grid relative flex ${heightClass} w-full flex-col justify-center overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2 sm:p-3`}
+      >
         {/* Realistic Google-style search bar */}
         <div className="mx-auto flex w-full max-w-[380px] items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">
           <Search
@@ -132,8 +144,10 @@ export function ServiceVisual({ id, priority = false }: ServiceVisualProps) {
 
   // id === "marketing"
   return (
-    <div className="bg-dot-grid relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2.5 sm:p-4">
-      <div className="grid w-full max-w-[390px] grid-cols-12 items-center gap-2">
+    <div
+      className={`bg-dot-grid relative flex ${heightClass} w-full items-center justify-center overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--bg)] p-2 sm:p-3`}
+    >
+      <div className="grid w-full max-w-[360px] grid-cols-12 items-center gap-2">
         {/* Realistic Sponsored Ad Preview Card */}
         <div className="col-span-7 overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow-sm)]">
           <div className="flex items-center justify-between border-b border-[var(--line)] px-2 py-1">
@@ -147,12 +161,13 @@ export function ServiceVisual({ id, priority = false }: ServiceVisualProps) {
               Sponsored
             </span>
           </div>
-          <div className="relative aspect-[16/8.2] w-full bg-[var(--bg)]">
+          <div className="relative h-[60px] w-full bg-[var(--bg)] sm:h-[72px]">
             <Image
               src="/showcase/ecommerce-store.jpg"
               alt="Ad creative preview showing online storefront products"
               fill
               priority={priority}
+              loading={priority ? undefined : "lazy"}
               sizes="(max-width: 768px) 60vw, 240px"
               className="object-cover object-top"
             />
