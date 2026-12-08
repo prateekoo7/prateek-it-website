@@ -30,7 +30,7 @@ export function BackToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label={isHi ? "ऊपर जाएं" : "Back to top"}
-      className={`btn-secondary fixed bottom-[4.5rem] right-4 z-40 h-10 px-3 text-xs font-semibold shadow-[var(--shadow-md)] transition-all duration-200 md:bottom-6 md:right-6 cursor-pointer ${
+      className={`btn-secondary fixed bottom-[5.25rem] right-4 z-40 h-10 px-3 text-xs font-semibold shadow-[var(--shadow-md)] transition-all duration-200 md:bottom-[5.25rem] md:right-6 cursor-pointer ${
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"
