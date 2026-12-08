@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Bell,
   Calendar,
@@ -93,7 +94,7 @@ export function ShowcaseDemoModal({
     };
   }, [demoId, onClose]);
 
-  if (!demoId) return null;
+  if (!demoId || typeof document === "undefined") return null;
 
   const activeHotelRoom =
     HOTEL_ROOMS.find((r) => r.id === hotelRoom) ?? HOTEL_ROOMS[0];
@@ -102,7 +103,7 @@ export function ShowcaseDemoModal({
   const activeEcomColor =
     ECOM_COLORS.find((c) => c.id === ecomColor) ?? ECOM_COLORS[0];
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 backdrop-blur-xs sm:p-6"
       role="dialog"
@@ -639,6 +640,7 @@ export function ShowcaseDemoModal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
