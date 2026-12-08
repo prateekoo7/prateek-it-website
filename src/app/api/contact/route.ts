@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { buildWhatsAppUrl, siteConfig } from "@/content/site";
+import { validateContactInput } from "@/lib/contact-validation";
 
 interface ContactPayload {
   name?: unknown;
@@ -19,6 +20,40 @@ const ALLOWED_SERVICES = new Set([
 ]);
 
 const ALLOWED_METHODS = new Set(["WhatsApp", "Phone call", "Email"]);
+
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX_REQUESTS = 8;
+const rateBuckets = new Map<string, number[]>();
+
+function getClientKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    return forwarded.split(",")[0]?.trim() || "unknown";
+  }
+  return (
+    request.headers.get("x-nf-client-connection-ip") ||
+    request.headers.get("x-real-ip") ||
+    "unknown"
+  );
+}
+
+/**
+ * Best-effort warm-instance rate limiter to reduce burst spam.
+ */
+export function checkWarmRateLimit(
+  clientKey: string,
+  now = Date.now()
+): boolean {
+  const history = rateBuckets.get(clientKey) ?? [];
+  const recent = history.filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (recent.length >= RATE_MAX_REQUESTS) {
+    rateBuckets.set(clientKey, recent);
+    return false;
+  }
+  recent.push(now);
+  rateBuckets.set(clientKey, recent);
+  return true;
+}
 
 export async function POST(request: Request) {
   let body: ContactPayload;
@@ -40,6 +75,18 @@ export async function POST(request: Request) {
     });
   }
 
+  const clientKey = getClientKey(request);
+  if (!checkWarmRateLimit(clientKey)) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "Too many enquiries sent in a short time. Please wait a few minutes or message on WhatsApp.",
+      },
+      { status: 429, headers: { "Retry-After": "600" } }
+    );
+  }
+
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const contact = typeof body.contact === "string" ? body.contact.trim() : "";
   const service =
@@ -53,22 +100,7 @@ export async function POST(request: Request) {
       : "WhatsApp";
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
-  const errors: Record<string, string> = {};
-
-  if (name.length < 2 || name.length > 80) {
-    errors.name = "Please enter your name (2 to 80 characters).";
-  }
-
-  if (contact.length < 5 || contact.length > 120) {
-    errors.contact =
-      "Please enter a valid phone number or email address (5 to 120 characters).";
-  }
-
-  if (message.length < 10 || message.length > 1200) {
-    errors.message =
-      "Please share a brief note about your requirement (10 to 1200 characters).";
-  }
-
+  const errors = validateContactInput({ name, contact, message });
   if (Object.keys(errors).length > 0) {
     return NextResponse.json({ ok: false, errors }, { status: 400 });
   }
@@ -82,11 +114,48 @@ export async function POST(request: Request) {
     `Name: ${name}\nContact: ${contact}\nPreferred reply: ${preferredMethod}\nService: ${service}\n\n${message}`
   )}`;
 
-  const forwardEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim();
+  let forwarded = false;
 
-  if (forwardEndpoint) {
+  // 1. Optional Resend transactional email delivery (server-only env var)
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || siteConfig.email;
+  const fromEmail =
+    process.env.CONTACT_FROM_EMAIL?.trim() ||
+    "Prateek IT Studio <onboarding@resend.dev>";
+
+  if (resendApiKey) {
     try {
-      const upstream = await fetch(forwardEndpoint, {
+      const resendRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          ...(contact.includes("@") ? { reply_to: contact } : {}),
+          subject: `New Enquiry: ${service} — ${name}`,
+          text: `Name: ${name}\nContact: ${contact}\nPreferred reply: ${preferredMethod}\nService: ${service}\nSource: ${siteConfig.siteUrl}\n\nMessage:\n${message}`,
+        }),
+      });
+      if (resendRes.ok) {
+        forwarded = true;
+      }
+    } catch {
+      // Fall through to webhook / local modes
+    }
+  }
+
+  // 2. Optional server-side webhook (prefer private CONTACT_WEBHOOK_URL)
+  const webhookUrl =
+    process.env.CONTACT_WEBHOOK_URL?.trim() ||
+    process.env.FORM_ENDPOINT?.trim() ||
+    process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim();
+
+  if (!forwarded && webhookUrl) {
+    try {
+      const upstream = await fetch(webhookUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -102,37 +171,17 @@ export async function POST(request: Request) {
         }),
       });
 
-      if (!upstream.ok) {
-        return NextResponse.json(
-          {
-            ok: true,
-            mode: "local",
-            whatsappUrl,
-            mailtoUrl,
-          },
-          { status: 200 }
-        );
+      if (upstream.ok) {
+        forwarded = true;
       }
-
-      return NextResponse.json({
-        ok: true,
-        mode: "forwarded",
-        whatsappUrl,
-        mailtoUrl,
-      });
     } catch {
-      return NextResponse.json({
-        ok: true,
-        mode: "local",
-        whatsappUrl,
-        mailtoUrl,
-      });
+      // Safe fallback handled below
     }
   }
 
   return NextResponse.json({
     ok: true,
-    mode: "local",
+    mode: forwarded ? "forwarded" : "local",
     whatsappUrl,
     mailtoUrl,
   });

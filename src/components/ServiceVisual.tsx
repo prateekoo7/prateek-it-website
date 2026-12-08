@@ -29,7 +29,7 @@ export function ServiceVisual({ id, priority = false }: ServiceVisualProps) {
             />
             <div className="relative h-[84px] w-full overflow-hidden rounded-sm bg-white sm:h-[100px]">
               <Image
-                src="/showcase/hotel-website.jpg"
+                src="/showcase/hotel-website.webp"
                 alt="Laptop screen displaying a modern hotel and hospitality website"
                 fill
                 priority={priority}
@@ -53,7 +53,7 @@ export function ServiceVisual({ id, priority = false }: ServiceVisualProps) {
         className={`relative ${heightClass} w-full overflow-hidden rounded-lg border border-[var(--line)] bg-[#0A1311]`}
       >
         <Image
-          src="/showcase/mobile-app.jpg"
+          src="/showcase/mobile-app.webp"
           alt="Three smartphones displaying live Android and iOS customer mobile app screens"
           fill
           priority={priority}
@@ -163,7 +163,7 @@ export function ServiceVisual({ id, priority = false }: ServiceVisualProps) {
           </div>
           <div className="relative h-[60px] w-full bg-[var(--bg)] sm:h-[72px]">
             <Image
-              src="/showcase/ecommerce-store.jpg"
+              src="/showcase/ecommerce-store.webp"
               alt="Ad creative preview showing online storefront products"
               fill
               priority={priority}

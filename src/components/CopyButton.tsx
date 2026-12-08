@@ -7,12 +7,14 @@ interface CopyButtonProps {
   value: string;
   label: string;
   className?: string;
+  iconOnlyMobile?: boolean;
 }
 
 export function CopyButton({
   value,
   label,
   className = "inline-flex",
+  iconOnlyMobile = false,
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
@@ -38,12 +40,20 @@ export function CopyButton({
         {copied ? (
           <>
             <Check className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
-            <span className="text-[var(--accent)]">Copied</span>
+            <span
+              className={`text-[var(--accent)] ${
+                iconOnlyMobile ? "hidden sm:inline" : ""
+              }`}
+            >
+              Copied
+            </span>
           </>
         ) : (
           <>
             <Copy className="h-3 w-3" aria-hidden="true" />
-            <span>Copy</span>
+            <span className={iconOnlyMobile ? "hidden sm:inline" : ""}>
+              Copy
+            </span>
           </>
         )}
       </button>

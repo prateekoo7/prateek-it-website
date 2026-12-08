@@ -108,7 +108,7 @@ export function SiteFooterClient({
               {isHi ? hiContent.footer.contactHeading : "Direct Contact"}
             </h2>
             <ul className="mt-3 space-y-3 text-sm">
-              <li className="flex flex-wrap items-center gap-2">
+              <li className="flex items-center gap-2">
                 <Phone
                   className="h-4 w-4 shrink-0 text-[var(--accent)]"
                   aria-hidden="true"
@@ -122,7 +122,7 @@ export function SiteFooterClient({
                 <CopyButton
                   value={siteConfig.phone}
                   label="phone number"
-                  className="hidden sm:inline-flex"
+                  iconOnlyMobile
                 />
               </li>
               <li className="flex items-center gap-2">
@@ -140,7 +140,7 @@ export function SiteFooterClient({
                 <CopyButton
                   value={siteConfig.email}
                   label="email address"
-                  className="hidden sm:inline-flex"
+                  iconOnlyMobile
                 />
               </li>
               <li className="flex items-center gap-2">

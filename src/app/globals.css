@@ -308,26 +308,13 @@ h1, h2, h3, .font-display {
   animation: panelSwap 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Scroll reveal animation (GPU-only) */
+/* Utility classes & accessibility */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-.reveal-hidden {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-}
-
-.reveal-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  transition:
-    opacity 460ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Accessible focus rings */
@@ -568,13 +555,6 @@ h1, h2, h3, .font-display {
   .hero-stagger-3,
   .hero-stagger-4 {
     animation: none;
-  }
-
-  .reveal-hidden,
-  .reveal-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   .btn-primary,

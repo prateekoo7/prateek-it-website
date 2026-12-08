@@ -110,7 +110,7 @@ export function ContactSection({
               <CopyButton
                 value={siteConfig.phone}
                 label="phone number"
-                className="hidden sm:inline-flex"
+                iconOnlyMobile
               />
             </div>
           </div>
@@ -136,7 +136,7 @@ export function ContactSection({
               <CopyButton
                 value={siteConfig.email}
                 label="email address"
-                className="hidden sm:inline-flex"
+                iconOnlyMobile
               />
             </div>
           </div>
@@ -260,7 +260,7 @@ export function ContactSection({
               <CopyButton
                 value={siteConfig.phone}
                 label="phone number"
-                className="hidden sm:inline-flex"
+                iconOnlyMobile
               />
             </div>
           </div>
@@ -289,7 +289,7 @@ export function ContactSection({
               <CopyButton
                 value={siteConfig.email}
                 label="email address"
-                className="hidden sm:inline-flex"
+                iconOnlyMobile
               />
             </div>
           </div>

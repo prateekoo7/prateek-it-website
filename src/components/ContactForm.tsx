@@ -5,6 +5,7 @@ import { CheckCircle2, Mail, MessageCircle, Send } from "lucide-react";
 import { buildWhatsAppUrl, siteConfig } from "@/content/site";
 import { hiContent } from "@/content/hi";
 import { useLocale } from "@/lib/i18n";
+import { validateContactInput } from "@/lib/contact-validation";
 
 type FormErrors = Partial<
   Record<
@@ -48,40 +49,19 @@ export function ContactForm({
   const f = hiContent.contact.form;
 
   const validate = (): FormErrors => {
-    const next: FormErrors = {};
-    const trimmedName = name.trim();
-    const trimmedContact = contact.trim();
-    const trimmedMessage = message.trim();
-
-    if (trimmedName.length < 2) {
-      next.name = isHi
-        ? f.errors.nameShort
-        : "Please enter your name (at least 2 characters).";
-    } else if (trimmedName.length > 80) {
-      next.name = isHi ? f.errors.nameLong : "Name must be 80 characters or fewer.";
-    }
-
-    if (trimmedContact.length < 5) {
-      next.contact = isHi
-        ? f.errors.contactShort
-        : "Please enter a valid phone number or email address.";
-    } else if (trimmedContact.length > 120) {
-      next.contact = isHi
-        ? f.errors.contactLong
-        : "Contact detail must be 120 characters or fewer.";
-    }
-
-    if (trimmedMessage.length < 10) {
-      next.message = isHi
-        ? f.errors.messageShort
-        : "Please add a short note about your requirement (at least 10 characters).";
-    } else if (trimmedMessage.length > 1200) {
-      next.message = isHi
-        ? f.errors.messageLong
-        : "Message must be 1200 characters or fewer.";
-    }
-
-    return next;
+    return validateContactInput(
+      { name, contact, message },
+      isHi
+        ? {
+            nameShort: f.errors.nameShort,
+            nameLong: f.errors.nameLong,
+            contactInvalid: f.errors.contactShort,
+            contactLong: f.errors.contactLong,
+            messageShort: f.errors.messageShort,
+            messageLong: f.errors.messageLong,
+          }
+        : undefined
+    );
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -124,6 +104,32 @@ export function ContactForm({
         return;
       }
 
+      let netlifySaved = false;
+      if (honeypot.trim() === "") {
+        try {
+          const formBody = new URLSearchParams({
+            "form-name": "contact",
+            name: name.trim(),
+            contact: contact.trim(),
+            service,
+            preferredMethod,
+            message: message.trim(),
+            website_url: "",
+          }).toString();
+
+          const netlifyRes = await fetch("/__forms.html", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: formBody,
+          });
+          if (netlifyRes.ok) {
+            netlifySaved = true;
+          }
+        } catch {
+          // Ignore if not hosted on Netlify Forms edge
+        }
+      }
+
       const fallbackWhatsApp = buildWhatsAppUrl(
         `Hello Prateek, my name is ${name.trim()}. Service: ${service}. Preferred contact: ${preferredMethod} (${contact.trim()}). Details: ${message.trim()}`
       );
@@ -133,17 +139,18 @@ export function ContactForm({
         `Name: ${name.trim()}\nContact: ${contact.trim()}\nPreferred method: ${preferredMethod}\nService: ${service}\n\n${message.trim()}`
       )}`;
 
+      const delivered = data.mode === "forwarded" || netlifySaved;
+
       setSubmitted({
         whatsappUrl: data.whatsappUrl || fallbackWhatsApp,
         mailtoUrl: data.mailtoUrl || fallbackMailto,
-        note:
-          data.mode === "forwarded"
-            ? isHi
-              ? f.successForwarded
-              : "Your enquiry has been sent. I usually reply within a few working hours."
-            : isHi
-              ? f.successLocal
-              : "Your enquiry details were validated. For the fastest reply, you can also send this summary directly via WhatsApp or Email below.",
+        note: delivered
+          ? isHi
+            ? f.successForwarded
+            : "Your enquiry has been sent. I usually reply within a few working hours."
+          : isHi
+            ? f.successLocal
+            : "Your enquiry details were validated. For the fastest reply, you can also send this summary directly via WhatsApp or Email below.",
       });
       setName("");
       setContact("");

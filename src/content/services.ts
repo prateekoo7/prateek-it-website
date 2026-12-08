@@ -32,7 +32,7 @@ export const services: ServiceItem[] = [
     title: "Website Development",
     shortTitle: "Websites",
     scopeBadge: "Static · Business · E-commerce",
-    imageSrc: "/services/website-development.jpg",
+    imageSrc: "/showcase/hotel-website.webp",
     imageAlt:
       "Isometric studio visual of a desktop browser layout and responsive mobile website frame",
     tagline:
@@ -73,7 +73,7 @@ export const services: ServiceItem[] = [
     title: "Mobile App Development",
     shortTitle: "Mobile Apps",
     scopeBadge: "Android & iOS",
-    imageSrc: "/services/mobile-app.jpg",
+    imageSrc: "/showcase/mobile-app.webp",
     imageAlt:
       "Isometric studio visual of two modern Android and iOS smartphone app interfaces",
     tagline:
@@ -113,7 +113,7 @@ export const services: ServiceItem[] = [
     title: "Search Engine Optimization (SEO)",
     shortTitle: "SEO",
     scopeBadge: "Local & Growth SEO",
-    imageSrc: "/services/seo.jpg",
+    imageSrc: "/showcase/clinic-website.webp",
     imageAlt:
       "Editorial studio visual showing a search bar, top search result card, and upward visibility trend line",
     tagline:
@@ -153,7 +153,7 @@ export const services: ServiceItem[] = [
     title: "Digital Marketing",
     shortTitle: "Digital Marketing",
     scopeBadge: "Meta Ads · Google Ads · Social",
-    imageSrc: "/services/digital-marketing.jpg",
+    imageSrc: "/showcase/ecommerce-store.webp",
     imageAlt:
       "Isometric studio visual showing an ad campaign card, audience target rings, WhatsApp icon, and campaign growth curve",
     tagline:

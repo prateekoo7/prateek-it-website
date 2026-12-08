@@ -13,7 +13,7 @@ export function HeroIllustration() {
       <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-2 shadow-[var(--shadow-md)] transition-transform duration-300 hover:-translate-y-1">
         <div className="relative h-[195px] w-full overflow-hidden rounded-xl bg-[var(--bg)] sm:h-[235px] lg:h-[255px]">
           <Image
-            src="/showcase/hero-devices.jpg"
+            src="/showcase/hero-devices.webp"
             alt="Laptop and smartphone on a clean studio desk displaying a modern business website and mobile app interface"
             fill
             priority

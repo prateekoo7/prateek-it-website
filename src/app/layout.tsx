@@ -63,7 +63,10 @@ export default function RootLayout({
       <head>
         <ThemeScript />
       </head>
-      <body className="flex min-h-full flex-col bg-[var(--bg)] text-[var(--text)]">
+      <body
+        suppressHydrationWarning
+        className="flex min-h-full flex-col bg-[var(--bg)] text-[var(--text)]"
+      >
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-fg)]"

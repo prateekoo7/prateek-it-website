@@ -9,23 +9,33 @@ import {
   pricingTiers,
   websiteAndAppComparison,
 } from "@/content/pricing";
+import { glossaryItems } from "@/content/glossary";
 import { buildWhatsAppUrl, siteConfig } from "@/content/site";
 import { hiContent } from "@/content/hi";
 import { useLocale } from "@/lib/i18n";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PricingCard } from "@/components/PricingCard";
+import { PlanSelector } from "@/components/PlanSelector";
 import { TechBackdrop } from "@/components/TechBackdrop";
 import { ReadMoreText } from "@/components/ReadMoreText";
+
+const glossaryTagStyles = [
+  "bg-[var(--secondary-soft)] text-[var(--secondary-text)]",
+  "bg-[var(--accent-soft)] text-[var(--accent-soft-text)]",
+  "bg-[var(--warm-soft)] text-[var(--warm-text)]",
+];
 
 export function PricingView() {
   const { locale } = useLocale();
   const isHi = locale === "hi";
   const hi = hiContent.pricing;
+  const hiHome = hiContent.home;
 
-  const [packageTab, setPackageTab] = useState<"builds" | "growth" | "compare">(
-    "builds"
-  );
+  const [packageTab, setPackageTab] = useState<
+    "builds" | "growth" | "compare" | "finder" | "glossary"
+  >("builds");
   const [addonsExpanded, setAddonsExpanded] = useState(false);
+  const [glossaryExpanded, setGlossaryExpanded] = useState(false);
 
   const websiteAndAppTiers = pricingTiers.filter(
     (t) => t.category === "website" || t.category === "app"
@@ -93,11 +103,11 @@ export function PricingView() {
         </div>
       </section>
 
-      {/* Tabbed Packages + Side-by-Side Comparison (all panels remain in DOM) */}
+      {/* Tabbed Packages, Comparison, Plan Finder & Tech Glossary (all panels preserved in DOM) */}
       <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-5 sm:px-6 sm:py-7 md:py-8">
         <div
           role="tablist"
-          aria-label="Package categories and comparison"
+          aria-label="Package categories, comparison, finder and glossary"
           className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"
         >
           <button
@@ -115,7 +125,7 @@ export function PricingView() {
           >
             {isHi
               ? `${hi.projectsTitle} (${websiteAndAppTiers.length})`
-              : `Websites & Mobile Apps (${websiteAndAppTiers.length})`}
+              : `Websites & Apps (${websiteAndAppTiers.length})`}
           </button>
           <button
             type="button"
@@ -132,7 +142,7 @@ export function PricingView() {
           >
             {isHi
               ? `${hi.monthlyTitle} (${monthlyTiers.length})`
-              : `SEO & Digital Marketing (${monthlyTiers.length})`}
+              : `SEO & Marketing (${monthlyTiers.length})`}
           </button>
           <button
             type="button"
@@ -147,7 +157,37 @@ export function PricingView() {
                 : "bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)]"
             }`}
           >
-            {isHi ? hi.compareTitle : "Compare All Packages"}
+            {isHi ? hi.compareTitle : "Compare Table"}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-pricing-finder"
+            aria-selected={packageTab === "finder"}
+            aria-controls="panel-pricing-finder"
+            onClick={() => setPackageTab("finder")}
+            className={`btn-3d-chip shrink-0 px-3.5 py-1.5 text-xs font-semibold sm:text-sm cursor-pointer ${
+              packageTab === "finder"
+                ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
+                : "bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)]"
+            }`}
+          >
+            {isHi ? hiHome.planner.title : "Quick Plan Finder"}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-pricing-glossary"
+            aria-selected={packageTab === "glossary"}
+            aria-controls="panel-pricing-glossary"
+            onClick={() => setPackageTab("glossary")}
+            className={`btn-3d-chip shrink-0 px-3.5 py-1.5 text-xs font-semibold sm:text-sm cursor-pointer ${
+              packageTab === "glossary"
+                ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]"
+                : "bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)]"
+            }`}
+          >
+            {isHi ? hiHome.glossarySection.title : "Tech Glossary (8)"}
           </button>
         </div>
 
@@ -276,6 +316,119 @@ export function PricingView() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+
+        {/* Panel 4: Interactive Quick Plan Finder */}
+        <div
+          id="panel-pricing-finder"
+          role="tabpanel"
+          aria-labelledby="tab-pricing-finder"
+          aria-hidden={packageTab !== "finder"}
+          className={packageTab === "finder" ? "panel-swap mt-5" : "hidden"}
+        >
+          <div className="mb-4 max-w-2xl">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--warm)]">
+              {isHi ? hiHome.planner.eyebrow : "Quick Planner"}
+            </span>
+            <h2 className="mt-1 text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+              {isHi ? hiHome.planner.title : "Which plan do you need?"}
+            </h2>
+            <p className="mt-1 text-sm text-[var(--muted)]">
+              {isHi
+                ? hiHome.planner.subtitle
+                : "Answer three quick questions to see which service and features fit your business best."}
+            </p>
+          </div>
+          <PlanSelector />
+        </div>
+
+        {/* Panel 5: Plain-English Tech Glossary (6 + View All 8) */}
+        <div
+          id="panel-pricing-glossary"
+          role="tabpanel"
+          aria-labelledby="tab-pricing-glossary"
+          aria-hidden={packageTab !== "glossary"}
+          className={packageTab === "glossary" ? "panel-swap mt-5" : "hidden"}
+        >
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div className="max-w-2xl">
+              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+                {isHi ? hiHome.glossarySection.eyebrow : "Plain-English Glossary"}
+              </span>
+              <h2 className="mt-1 text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+                {isHi ? hiHome.glossarySection.title : "Technology in simple words"}
+              </h2>
+            </div>
+            {glossaryItems.length > 6 && (
+              <button
+                type="button"
+                onClick={() => setGlossaryExpanded((prev) => !prev)}
+                aria-expanded={glossaryExpanded}
+                className="btn-secondary h-9 px-3.5 text-xs"
+              >
+                <span>
+                  {glossaryExpanded
+                    ? isHi
+                      ? "कम दिखाएं"
+                      : "Show fewer"
+                    : isHi
+                      ? `सभी ${glossaryItems.length} टर्म्स देखें`
+                      : `View All ${glossaryItems.length} Terms`}
+                </span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                    glossaryExpanded ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+            )}
+          </div>
+
+          <div className="grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+            {glossaryItems.map((entry, idx) => {
+              const gHi = hiContent.glossary[idx];
+              const isHidden = idx >= 6 && !glossaryExpanded;
+              return (
+                <article
+                  key={entry.term}
+                  className={
+                    isHidden
+                      ? "hidden"
+                      : "flex flex-col justify-between rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-[var(--shadow-sm)]"
+                  }
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-sm font-bold text-[var(--text)] sm:text-base">
+                        {isHi && gHi ? gHi.term : entry.term}
+                      </h3>
+                      <span
+                        className={`shrink-0 rounded px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                          glossaryTagStyles[idx % glossaryTagStyles.length]
+                        }`}
+                      >
+                        {entry.tag}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--text)] sm:text-sm">
+                      {isHi && gHi ? gHi.plainMeaning : entry.plainMeaning}
+                    </p>
+                  </div>
+                  <div className="mt-2.5 border-t border-[var(--line)] pt-2">
+                    <ReadMoreText
+                      text={`${isHi ? hiHome.glossarySection.whyLabel : "Why it matters: "}${
+                        isHi && gHi ? gHi.whyItMatters : entry.whyItMatters
+                      }`}
+                      lines={2}
+                      minChars={80}
+                      className="text-xs leading-relaxed text-[var(--muted)]"
+                    />
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -447,7 +600,10 @@ export function PricingView() {
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>{isHi ? hi.bottomWhatsapp : "Discuss on WhatsApp"}</span>
             </a>
-            <Link href="/contact" className="btn-secondary h-9 px-4 text-xs sm:text-sm">
+            <Link
+              href="/contact"
+              className="btn-secondary h-9 px-4 text-xs sm:text-sm"
+            >
               <span>{isHi ? hi.bottomForm : "Contact form"}</span>
             </Link>
           </div>
