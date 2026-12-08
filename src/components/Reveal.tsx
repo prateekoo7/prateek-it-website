@@ -24,7 +24,7 @@ export function Reveal({
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top <= window.innerHeight * 0.96) {
+    if (rect.top <= window.innerHeight + 60) {
       return;
     }
 
@@ -40,7 +40,7 @@ export function Reveal({
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 100px 0px" }
     );
 
     observer.observe(el);

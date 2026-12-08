@@ -20,7 +20,7 @@ export function ServicesView() {
     <>
       <section className="relative overflow-hidden border-b border-[var(--line)]">
         <TechBackdrop />
-        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-12 sm:px-6 md:py-16">
+        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-8 sm:px-6 md:py-11">
           <Breadcrumbs
             items={[{ label: "Services", labelHi: hiContent.nav.services }]}
           />
@@ -38,8 +38,8 @@ export function ServicesView() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-14 sm:px-6">
-        <div className="space-y-8">
+      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-9 sm:px-6 sm:py-11">
+        <div className="space-y-6">
           {services.map((service, idx) => {
             const sHi = hi.items[service.slug];
             const deliverables =

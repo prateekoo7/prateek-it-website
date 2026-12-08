@@ -125,14 +125,15 @@ export function SiteFooterClient({
                   className="hidden sm:inline-flex"
                 />
               </li>
-              <li className="flex flex-wrap items-center gap-2">
+              <li className="flex items-center gap-2">
                 <Mail
                   className="h-4 w-4 shrink-0 text-[var(--accent)]"
                   aria-hidden="true"
                 />
                 <a
                   href={siteConfig.emailHref}
-                  className="font-medium text-[var(--text)] hover:text-[var(--accent)] break-all"
+                  title={siteConfig.email}
+                  className="min-w-0 truncate text-[13px] font-medium text-[var(--text)] hover:text-[var(--accent)]"
                 >
                   {siteConfig.email}
                 </a>

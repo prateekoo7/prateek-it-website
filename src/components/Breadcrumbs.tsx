@@ -16,7 +16,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   const isHi = locale === "hi";
 
   return (
-    <nav aria-label="Breadcrumb" className="mb-6">
+    <nav aria-label="Breadcrumb" className="mb-4">
       <ol className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted)]">
         <li>
           <Link href="/" className="transition-colors hover:text-[var(--text)]">

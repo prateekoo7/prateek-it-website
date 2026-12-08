@@ -41,7 +41,7 @@ export function ServiceDetailContent({ service }: { service: ServiceItem }) {
     <>
       <section className="relative overflow-hidden border-b border-[var(--line)]">
         <TechBackdrop />
-        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-12 sm:px-6 md:py-16">
+        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-8 sm:px-6 md:py-11">
           <Breadcrumbs
             items={[
               {
@@ -97,7 +97,7 @@ export function ServiceDetailContent({ service }: { service: ServiceItem }) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-9 sm:px-6 sm:py-11">
         <Reveal>
           <div className="grid gap-6 md:grid-cols-2">
             <article className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6">
@@ -179,7 +179,7 @@ export function ServiceDetailContent({ service }: { service: ServiceItem }) {
         </Reveal>
 
         {relatedFaqs.length > 0 && (
-          <div className="mt-14">
+          <div className="mt-10">
             <h2 className="text-2xl font-bold tracking-tight text-[var(--text)]">
               {isHi
                 ? `${hi.faqPrefix} ${displayTitle}`
@@ -191,7 +191,7 @@ export function ServiceDetailContent({ service }: { service: ServiceItem }) {
           </div>
         )}
 
-        <div className="mt-12 rounded-xl border border-[var(--accent)] bg-[var(--surface)] p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-10 rounded-xl border border-[var(--accent)] bg-[var(--surface)] p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
           <div>
             <h2 className="text-xl font-bold text-[var(--text)]">
               {isHi ? hi.ctaBoxTitle : "Ready to plan your project features"}

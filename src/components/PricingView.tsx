@@ -57,7 +57,7 @@ export function PricingView() {
     <>
       <section className="relative overflow-hidden border-b border-[var(--line)]">
         <TechBackdrop />
-        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-12 sm:px-6 md:py-16">
+        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-8 sm:px-6 md:py-11">
           <Breadcrumbs
             items={[
               {
@@ -81,8 +81,8 @@ export function PricingView() {
       </section>
 
       {/* Websites & Mobile App tiers */}
-      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-14 sm:px-6">
-        <div className="mb-8">
+      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-9 sm:px-6 sm:py-11">
+        <div className="mb-7">
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
             {isHi ? hi.projectsEyebrow : "Project Builds"}
           </span>
@@ -102,8 +102,8 @@ export function PricingView() {
 
       {/* SEO & Digital Marketing monthly tiers */}
       <section className="border-y border-[var(--line)] bg-[var(--surface)]/60">
-        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-14 sm:px-6">
-          <div className="mb-8 max-w-2xl">
+        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-9 sm:px-6 sm:py-11">
+          <div className="mb-7 max-w-2xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
               {isHi ? hi.monthlyEyebrow : "Ongoing Services"}
             </span>
@@ -126,7 +126,7 @@ export function PricingView() {
       </section>
 
       {/* Comparison Table */}
-      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-9 sm:px-6 sm:py-11">
         <div className="mb-6 max-w-2xl">
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
             {isHi ? hi.compareEyebrow : "Side-by-Side"}
@@ -187,8 +187,8 @@ export function PricingView() {
 
       {/* Add-ons */}
       <section className="border-y border-[var(--line)] bg-[var(--surface)]/60">
-        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-14 sm:px-6">
-          <div className="mb-8 max-w-2xl">
+        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-9 sm:px-6 sm:py-11">
+          <div className="mb-7 max-w-2xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
               {isHi ? hi.addonsEyebrow : "Optional Add-ons"}
             </span>
@@ -198,28 +198,43 @@ export function PricingView() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {displayAddons.map((addon) => (
-              <article
-                key={addon.name}
-                className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5"
-              >
-                <h3 className="text-base font-bold text-[var(--text)]">
-                  {addon.name}
-                </h3>
-                <p className="mt-1 font-mono text-xs font-semibold text-[var(--accent)]">
-                  {addon.scopeNote}
-                </p>
-                <p className="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
-                  {addon.notes}
-                </p>
-              </article>
-            ))}
+            {displayAddons.map((addon, idx) => {
+              const isTrailingFull =
+                displayAddons.length % 3 === 1 &&
+                idx === displayAddons.length - 1;
+              return (
+                <article
+                  key={addon.name}
+                  className={`rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 ${
+                    isTrailingFull
+                      ? "sm:col-span-2 lg:col-span-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+                      : ""
+                  }`}
+                >
+                  <div className={isTrailingFull ? "sm:max-w-xs shrink-0" : ""}>
+                    <h3 className="text-base font-bold text-[var(--text)]">
+                      {addon.name}
+                    </h3>
+                    <p className="mt-1 font-mono text-xs font-semibold text-[var(--accent)]">
+                      {addon.scopeNote}
+                    </p>
+                  </div>
+                  <p
+                    className={`text-sm leading-relaxed text-[var(--muted)] ${
+                      isTrailingFull ? "sm:max-w-2xl" : "mt-2.5"
+                    }`}
+                  >
+                    {addon.notes}
+                  </p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* How scoping works & Third-party account ownership */}
-      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-9 sm:px-6 sm:py-11">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-6">
             <article className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6">
@@ -281,7 +296,7 @@ export function PricingView() {
           </div>
         </div>
 
-        <div className="mt-12 rounded-xl border border-[var(--accent)] bg-[var(--surface)] p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-10 rounded-xl border border-[var(--accent)] bg-[var(--surface)] p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
           <div>
             <h2 className="text-xl font-bold text-[var(--text)]">
               {isHi

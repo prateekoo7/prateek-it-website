@@ -20,7 +20,7 @@ export function FaqView() {
     <>
       <section className="relative overflow-hidden border-b border-[var(--line)]">
         <TechBackdrop />
-        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-12 sm:px-6 md:py-16">
+        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-8 sm:px-6 md:py-11">
           <Breadcrumbs items={[{ label: "FAQ", labelHi: hiContent.nav.faq }]} />
           <span className="inline-block rounded-md bg-[var(--page-accent-soft)] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--page-accent-text)]">
             {isHi ? hi.pageEyebrow : "Clear Answers"}
@@ -48,8 +48,8 @@ export function FaqView() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-14 sm:px-6">
-        <div className="space-y-12">
+      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-9 sm:px-6 sm:py-11">
+        <div className="space-y-9">
           {faqGroups.map((group) => {
             const groupFaqs = faqs
               .filter((f) => f.group === group)
@@ -72,7 +72,7 @@ export function FaqView() {
           })}
         </div>
 
-        <div className="mt-14 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-10 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
           <div>
             <h2 className="text-xl font-bold text-[var(--text)]">
               {isHi ? hi.bottomTitle : "Still have a question"}

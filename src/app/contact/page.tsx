@@ -26,7 +26,7 @@ export default function ContactPage() {
 
       <section className="relative overflow-hidden">
         <TechBackdrop />
-        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-12 sm:px-6 md:py-16">
+        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-8 sm:px-6 md:py-11">
           <Breadcrumbs
             items={[{ label: "Contact", labelHi: hiContent.nav.contact }]}
           />

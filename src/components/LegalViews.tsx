@@ -14,7 +14,7 @@ export function PrivacyPolicyView() {
   const hi = hiContent.legal.privacy;
 
   return (
-    <article className="mx-auto max-w-[800px] px-4 py-12 sm:px-6 md:py-16">
+    <article className="mx-auto max-w-[800px] px-4 py-9 sm:px-6 md:py-12">
       <Breadcrumbs
         items={[
           { label: "Privacy Policy", labelHi: hiContent.footer.privacy },
@@ -119,7 +119,7 @@ export function TermsView() {
   const hi = hiContent.legal.terms;
 
   return (
-    <article className="mx-auto max-w-[800px] px-4 py-12 sm:px-6 md:py-16">
+    <article className="mx-auto max-w-[800px] px-4 py-9 sm:px-6 md:py-12">
       <Breadcrumbs
         items={[
           { label: "Terms of Service", labelHi: hiContent.footer.terms },

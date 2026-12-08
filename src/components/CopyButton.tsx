@@ -9,7 +9,11 @@ interface CopyButtonProps {
   className?: string;
 }
 
-export function CopyButton({ value, label, className = "" }: CopyButtonProps) {
+export function CopyButton({
+  value,
+  label,
+  className = "inline-flex",
+}: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -23,7 +27,7 @@ export function CopyButton({ value, label, className = "" }: CopyButtonProps) {
   };
 
   return (
-    <span className={`inline-flex items-center gap-1.5 ${className}`}>
+    <span className={`shrink-0 items-center gap-1.5 ${className}`}>
       <button
         type="button"
         onClick={handleCopy}

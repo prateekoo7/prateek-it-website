@@ -20,7 +20,7 @@ export function ContactSection({
   const hi = hiContent.contact;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+    <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
       <div className="space-y-5 lg:col-span-5">
         <div>
           <span className="inline-block rounded-md bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-soft-text)]">
@@ -70,15 +70,15 @@ export function ContactSection({
 
           {/* Phone */}
           <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-3">
               <a
                 href={siteConfig.phoneHref}
-                className="flex items-center gap-3.5 group"
+                className="flex min-w-0 flex-1 items-center gap-3.5 group"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
                   <Phone className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-bold text-[var(--text)] group-hover:text-[var(--accent)]">
                     {isHi ? `${hi.callPrefix} ${siteConfig.phone}` : `Call ${siteConfig.phone}`}
                   </p>
@@ -97,16 +97,16 @@ export function ContactSection({
 
           {/* Email */}
           <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-3">
               <a
                 href={siteConfig.emailHref}
-                className="flex items-center gap-3.5 group min-w-0"
+                className="flex min-w-0 flex-1 items-center gap-3.5 group"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-[var(--text)] group-hover:text-[var(--accent)] break-all">
+                  <p className="truncate text-sm font-bold text-[var(--text)] group-hover:text-[var(--accent)]">
                     {siteConfig.email}
                   </p>
                   <p className="text-xs text-[var(--muted)]">
@@ -138,7 +138,7 @@ export function ContactSection({
         </div>
       </div>
 
-      <div className="lg:col-span-7">
+      <div className="flex flex-col lg:col-span-7">
         <ContactForm defaultService={defaultService} />
       </div>
     </div>

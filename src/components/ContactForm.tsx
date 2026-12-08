@@ -162,7 +162,7 @@ export function ContactForm({
   if (submitted) {
     return (
       <div
-        className="rounded-xl border border-[var(--accent)] bg-[var(--surface)] p-6"
+        className="flex-1 rounded-xl border border-[var(--accent)] bg-[var(--surface)] p-6"
         role="status"
         aria-live="polite"
       >
@@ -213,9 +213,9 @@ export function ContactForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[var(--shadow-sm)]"
+      className="flex flex-1 flex-col justify-between rounded-xl border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[var(--shadow-sm)]"
     >
-      <div className="space-y-4">
+      <div className="flex flex-1 flex-col space-y-4">
         <div className="sr-only" aria-hidden="true">
           <label htmlFor="website_url">
             {isHi ? f.honeypotLabel : "Leave this field empty"}
@@ -349,8 +349,8 @@ export function ContactForm({
           </div>
         </div>
 
-        <div>
-          <div className="flex items-center justify-between">
+        <div className="flex flex-1 flex-col">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <label
               htmlFor="contact-message"
               className="block text-sm font-semibold text-[var(--text)]"
@@ -359,14 +359,14 @@ export function ContactForm({
                 ? f.messageLabel
                 : "Tell me about your business or project"}
             </label>
-            <span className="font-mono text-[11px] text-[var(--muted)]">
+            <span className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--muted)]">
               {message.length}/1200
             </span>
           </div>
           <textarea
             id="contact-message"
             name="message"
-            rows={4}
+            rows={5}
             required
             maxLength={1200}
             value={message}
@@ -378,7 +378,7 @@ export function ContactForm({
                 ? f.messagePlaceholder
                 : "Example: I run a clinic and need a 5-page business website with appointment enquiry on WhatsApp."
             }
-            className="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] p-3 text-sm text-[var(--text)] placeholder:text-[var(--muted)]/70"
+            className="mt-1.5 min-h-[120px] w-full flex-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] p-3 text-sm text-[var(--text)] placeholder:text-[var(--muted)]/70"
           />
           {errors.message && (
             <p

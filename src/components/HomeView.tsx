@@ -73,8 +73,8 @@ export function HomeView() {
       {/* 1. Hero */}
       <section className="relative overflow-hidden border-b border-[var(--line)]">
         <TechBackdrop />
-        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-14 sm:px-6 md:py-20">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-10 sm:px-6 sm:py-12 md:py-14">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
               <p className="hero-stagger-1 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1 font-mono text-xs font-semibold text-[var(--secondary-text)] shadow-[var(--shadow-sm)]">
                 <span
@@ -159,8 +159,8 @@ export function HomeView() {
         id="showcase"
         className="border-b border-[var(--spotlight-border)] bg-[var(--spotlight-bg)]"
       >
-        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-16 sm:px-6">
-          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-10 sm:px-6 sm:py-12">
+          <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <span className="inline-block rounded-md border border-[var(--spotlight-border)] bg-[var(--spotlight-surface)] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#5DCAA5]">
                 {isHi ? hi.showcase.eyebrow : "Design & UI Showcase"}
@@ -191,9 +191,9 @@ export function HomeView() {
       </section>
 
       {/* 3. Which plan do you need? */}
-      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-10 sm:px-6 sm:py-12">
         <Reveal>
-          <div className="mb-8 max-w-2xl">
+          <div className="mb-7 max-w-2xl">
             <span className="inline-block rounded-md bg-[var(--warm-soft)] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--warm-text)]">
               {isHi ? hi.planner.eyebrow : "Quick Planner"}
             </span>
@@ -212,7 +212,7 @@ export function HomeView() {
 
       {/* 4. Services overview */}
       <section className="border-y border-[var(--line)] bg-[var(--surface-tint)]/75">
-        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-10 sm:px-6 sm:py-12">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <span className="inline-block rounded-md bg-[var(--secondary-soft)] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--secondary-text)]">
@@ -240,7 +240,7 @@ export function HomeView() {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:gap-6">
             {services.map((service, idx) => {
               const sHi = hiContent.services.items[service.slug];
               return (
@@ -293,7 +293,7 @@ export function HomeView() {
       </section>
 
       {/* 5. Plans & Features preview (3 website tiers) */}
-      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-10 sm:px-6 sm:py-12">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <span className="inline-block rounded-md bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-soft-text)]">
@@ -321,7 +321,7 @@ export function HomeView() {
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {websiteTiers.map((tier, idx) => (
             <Reveal key={tier.id} delayMs={idx * 75} className="h-full">
               <PricingCard tier={tier} compact />
@@ -332,7 +332,7 @@ export function HomeView() {
 
       {/* 6. How I work (5-step connected timeline) */}
       <section className="border-y border-[var(--line)] bg-[var(--surface-tint)]/75">
-        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-10 sm:px-6 sm:py-12">
           <div className="max-w-2xl">
             <span className="inline-block rounded-md bg-[var(--secondary-soft)] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--secondary-text)]">
               {isHi ? hi.processSection.eyebrow : "Process"}
@@ -347,7 +347,7 @@ export function HomeView() {
             </p>
           </div>
 
-          <ol className="relative mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="relative mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
             <div
               className="pointer-events-none absolute left-6 right-6 top-6 hidden h-px bg-[var(--line)] lg:block"
               aria-hidden="true"
@@ -382,7 +382,7 @@ export function HomeView() {
       </section>
 
       {/* 7. Technology in simple words */}
-      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-10 sm:px-6 sm:py-12">
         <div className="max-w-2xl">
           <span className="inline-block rounded-md bg-[var(--warm-soft)] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--warm-text)]">
             {isHi ? hi.glossarySection.eyebrow : "Plain-English Glossary"}
@@ -397,7 +397,7 @@ export function HomeView() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {glossaryItems.map((entry, idx) => {
             const gHi = hiContent.glossary[idx];
             return (
@@ -436,7 +436,7 @@ export function HomeView() {
 
       {/* 8. What you can verify */}
       <section className="border-y border-[var(--line)] bg-[var(--surface-tint)]/75">
-        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-10 sm:px-6 sm:py-12">
           <div className="max-w-2xl">
             <span className="inline-block rounded-md bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-soft-text)]">
               {isHi ? hi.verifySection.eyebrow : "Proof Over Promises"}
@@ -453,7 +453,7 @@ export function HomeView() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          <div className="mt-7 grid gap-5 sm:grid-cols-2">
             {verifyItems.map((item, idx) => (
               <article
                 key={item.title}
@@ -491,7 +491,7 @@ export function HomeView() {
 
       {/* 9. Selected work (render only if projects.ts has entries) */}
       {projects.length > 0 && (
-        <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-16 sm:px-6">
+        <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-10 sm:px-6 sm:py-12">
           <div className="max-w-2xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
               Selected Work
@@ -545,7 +545,7 @@ export function HomeView() {
       {/* 10. Testimonials (render only if testimonials.ts has entries) */}
       {testimonials.length > 0 && (
         <section className="border-t border-[var(--line)] bg-[var(--surface-tint)]">
-          <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-16 sm:px-6">
+          <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-10 sm:px-6 sm:py-12">
             <div className="max-w-2xl">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
                 Client Feedback
@@ -577,7 +577,7 @@ export function HomeView() {
       )}
 
       {/* 11. Top 6 FAQs */}
-      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-16 sm:px-6">
+      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-10 sm:px-6 sm:py-12">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <span className="inline-block rounded-md bg-[var(--secondary-soft)] px-2.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--secondary-text)]">
@@ -603,7 +603,7 @@ export function HomeView() {
           </Link>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-7">
           <FaqAccordion items={topFaqs} />
         </div>
       </section>
@@ -613,7 +613,7 @@ export function HomeView() {
         id="contact"
         className="border-t border-[var(--line)] bg-[var(--surface-tint)]/75"
       >
-        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-10 sm:px-6 sm:py-12">
           <ContactSection headingLevel="h2" />
         </div>
       </section>

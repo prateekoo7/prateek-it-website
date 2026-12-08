@@ -32,7 +32,7 @@ export function AboutView() {
     <>
       <section className="relative overflow-hidden border-b border-[var(--line)]">
         <TechBackdrop />
-        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-12 sm:px-6 md:py-16">
+        <div className="relative z-10 mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-8 sm:px-6 md:py-11">
           <Breadcrumbs
             items={[{ label: "About", labelHi: hiContent.nav.about }]}
           />
@@ -50,7 +50,7 @@ export function AboutView() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-[1180px] 2xl:max-w-[1260px] px-4 py-9 sm:px-6 sm:py-11">
         <Reveal>
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
